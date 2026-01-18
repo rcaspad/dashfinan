@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Lora", serif;
+
+  --color-nature-50: #f4f7f4;
+  --color-nature-100: #e2ede2;
+  --color-nature-200: #c5dac5;
+  --color-nature-300: #9ec09e;
+  --color-nature-400: #8ba888;
+  /* Sage Green */
+  --color-nature-500: #5a7a5a;
+  --color-nature-600: #3d5a3d;
+  /* Forest Green */
+  --color-nature-700: #2c422c;
+  --color-nature-800: #1e2e1e;
+  --color-nature-900: #121a12;
+
+  --color-earth-red: #c06c5d;
+  --color-earth-blue: #778da9;
+  --color-earth-ocre: #d4a373;
+}
+
+:root {
+  --app-bg: #fdfcf8;
+  /* Parchment light */
+  --app-text: #2c422c;
+  --card-bg: #ffffff;
+  --card-border: #e2ede2;
+  --accent: #8ba888;
+  --texture-opacity: 0.03;
+}
+
+.dark {
+  --app-bg: #1a1e1a;
+  /* Soft Forest Moss */
+  --app-text: #e2ede2;
+  --card-bg: #212821;
+  --card-border: #2c422c;
+  --accent: #c5dac5;
+  --texture-opacity: 0.05;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Inter", sans-serif;
+  background-color: var(--app-bg);
+  color: var(--app-text);
+  transition: background-color 0.8s ease, color 0.8s ease;
+  position: relative;
+}
+
+/* Paper Texture Overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: var(--texture-opacity);
+  pointer-events: none;
+  z-index: 50;
+}
+
+h1,
+h2,
+h3,
+.font-serif {
+  font-family: "Lora", serif;
+}
